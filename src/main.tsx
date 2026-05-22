@@ -1,9 +1,9 @@
 import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./index.css";
-import "./pdfSetup";
-import * as pdfjsLib from "pdfjs-dist";
+import { pdfjs } from "react-pdf"; // Import from react-pdf instead of pdfjs-dist
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@4.4.168/build/pdf.worker.min.mjs`;
+// This forces react-pdf to dynamically fetch the exact legacy worker version it needs
+pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.js`;
 
 createRoot(document.getElementById("root")!).render(<App />);
